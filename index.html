@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <title>Daylight — your daily checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daylight<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="today-date" id="today-date"></span>
+          <button class="profile-button" id="profile-button" type="button">
+            <span class="profile-icon" aria-hidden="true">☺</span>
+            <span id="profile-button-label">Make it yours</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome-row">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="sun-icon" aria-hidden="true">✳</span> A LITTLE SPACE FOR YOUR DAY</p>
+            <h1 id="greeting">Make today <span>count.</span></h1>
+            <p class="welcome-subtitle" id="welcome-subtitle">A few small steps can make a lovely day.</p>
+          </div>
+          <div class="streak-note">
+            <span class="streak-sparkle" aria-hidden="true">✦</span>
+            <span>One thing at a time</span>
+          </div>
+        </section>
+
+        <form class="personalize-panel" id="profile-form" hidden>
+          <div>
+            <label for="name-input">What should we call you?</label>
+            <p>Your checklist is saved just for you on this device.</p>
+          </div>
+          <div class="name-field">
+            <input id="name-input" name="name" maxlength="32" autocomplete="given-name" placeholder="Your name" required />
+            <button class="button button-dark" type="submit">Save name</button>
+          </div>
+        </form>
+
+        <section class="dashboard" aria-label="Your daily checklist">
+          <div class="tasks-panel">
+            <div class="tasks-heading">
+              <div>
+                <p class="section-kicker">YOUR CHECKLIST</p>
+                <h2>Today’s tasks <span class="task-count" id="task-count">0</span></h2>
+              </div>
+              <div class="filter-tabs" role="group" aria-label="Filter tasks">
+                <button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-tab" type="button" data-filter="active" aria-pressed="false">To do</button>
+                <button class="filter-tab" type="button" data-filter="completed" aria-pressed="false">Done</button>
+              </div>
+            </div>
+
+            <form class="add-task-form" id="task-form">
+              <label class="sr-only" for="task-input">Add a task</label>
+              <span class="add-icon" aria-hidden="true">＋</span>
+              <input id="task-input" name="task" maxlength="100" placeholder="Add a little something to your day..." required />
+              <label class="sr-only" for="category-input">Task category</label>
+              <select id="category-input" name="category" aria-label="Task category">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Wellbeing">Wellbeing</option>
+              </select>
+              <button class="add-button" type="submit" aria-label="Add task">Add task</button>
+            </form>
+
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">☁</span>
+              <p id="empty-message">Nothing here just yet. Add a task to get started.</p>
+            </div>
+            <p class="storage-note"><span aria-hidden="true">↗</span> Your tasks are saved privately on this device.</p>
+          </div>
+
+          <aside class="progress-panel" aria-label="Daily progress">
+            <div class="progress-top">
+              <span class="progress-label">YOUR PROGRESS</span>
+              <span class="progress-sparkle" aria-hidden="true">✳</span>
+            </div>
+            <div class="progress-ring" id="progress-ring" role="img" aria-label="0% complete">
+              <div class="progress-ring-inner">
+                <span class="progress-value" id="progress-value">0%</span>
+                <span class="progress-caption">completed</span>
+              </div>
+            </div>
+            <p class="progress-message" id="progress-message">Every journey starts<br />with one small step.</p>
+            <div class="progress-divider"></div>
+            <div class="progress-stats">
+              <div><span class="stat-dot stat-dot-done"></span><span>Completed</span><strong id="completed-count">0</strong></div>
+              <div><span class="stat-dot stat-dot-todo"></span><span>Still to do</span><strong id="remaining-count">0</strong></div>
+            </div>
+            <div class="gentle-reminder">
+              <span class="reminder-icon" aria-hidden="true">☀</span>
+              <p>Remember, progress<br />is better than perfect.</p>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Made for your kind of day.</span><span>One step at a time <span aria-hidden="true">♥</span></span></footer>
+    </div>
+  </body>
+</html>
